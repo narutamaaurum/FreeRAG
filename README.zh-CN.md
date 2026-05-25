@@ -81,9 +81,19 @@ FreeRAG/Packaging/build_dmg.sh
 
 1. 从 GitHub Release 下载 DMG。
 2. 把 `FreeRAG.app` 拖到 `/Applications`。
-3. 从 `/Applications` 启动，保证 macOS 权限绑定到稳定位置。
-4. 按需授予屏幕录制、辅助功能、麦克风权限。
-5. 如需 LLM 侧语料淘金，把 DMG 里的 `myrag` skill 复制到 Codex / Claude Code skill 目录。
+3. 从 `/Applications` 启动，不要直接从挂载的 DMG 或 Downloads 里的临时副本运行。macOS 权限会绑定到 app 的位置和签名身份，`/Applications` 才是稳定位置。
+4. 如果 Gatekeeper 首次拦截，打开 **系统设置 → 隐私与安全性**，滚动到 FreeRAG 的安全提示，点击 **仍要打开**，然后重新启动 `/Applications` 里的那份 app。
+5. 按需授予屏幕录制、辅助功能、麦克风权限。
+6. 如果授权后屏幕录制或辅助功能仍显示未生效，先完全退出再重新打开 FreeRAG，让 macOS 重新绑定当前运行实例。
+7. 如需 LLM 侧语料淘金，把 DMG 里的 `myrag` skill 复制到 Codex / Claude Code skill 目录。
+
+如果你在多个旧 beta 包之间切换，导致 macOS 权限状态卡住，可以先重置 TCC 记录，再重新授权：
+
+```bash
+tccutil reset ScreenCapture com.acegent.freerag
+tccutil reset Accessibility com.acegent.freerag
+tccutil reset Microphone com.acegent.freerag
+```
 
 ## 本地语料目录
 

@@ -81,9 +81,19 @@ Current app version: `0.5.1`, build `3`.
 
 1. Download the DMG from a GitHub Release.
 2. Drag `FreeRAG.app` to `/Applications`.
-3. Launch it from `/Applications` so macOS permissions stay tied to a stable app location.
-4. Grant Screen Recording, Accessibility, and Microphone permissions when needed.
-5. Copy the bundled `myrag` skill into your Codex / Claude Code skill directory if you want LLM-side corpus mining.
+3. Launch it from `/Applications`, not straight from the mounted DMG or a random Downloads copy. macOS privacy permissions are tied to the app's location and signing identity, so `/Applications` is the stable place to grant them.
+4. If Gatekeeper blocks the beta on first launch, open **System Settings → Privacy & Security**, scroll to the FreeRAG warning, and choose **Open Anyway**. Then relaunch the `/Applications` copy.
+5. Grant Screen Recording, Accessibility, and Microphone permissions when needed.
+6. If Screen Recording or Accessibility still looks inactive after you grant it, quit and relaunch FreeRAG once so macOS can rebind the permission to the running app.
+7. Copy the bundled `myrag` skill into your Codex / Claude Code skill directory if you want LLM-side corpus mining.
+
+If macOS permission state gets stuck after moving between old beta builds, reset the stale TCC entries and grant them again:
+
+```bash
+tccutil reset ScreenCapture com.acegent.freerag
+tccutil reset Accessibility com.acegent.freerag
+tccutil reset Microphone com.acegent.freerag
+```
 
 ## Local Corpus
 

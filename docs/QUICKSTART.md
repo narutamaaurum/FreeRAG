@@ -22,8 +22,11 @@ The current beta is not Apple Developer ID signed or notarized. If macOS blocks 
 
 1. Open System Settings.
 2. Go to Privacy & Security.
-3. Scroll to the security warning.
+3. Scroll to the FreeRAG security warning.
 4. Choose Open Anyway.
+5. Relaunch `/Applications/FreeRAG.app`.
+
+Launching from `/Applications` matters because macOS privacy permissions are tied to the app identity and launch location. Running the app from the mounted DMG or from different Downloads copies can leave you with stale permission state.
 
 ## 3. Grant Permissions
 
@@ -87,11 +90,12 @@ MyRAG should summarize by matter in the chat first. It should only mark raw mate
 Try these in order:
 
 1. Quit FreeRAG.
-2. Make sure you are launching the copy in `/Applications`.
+2. Make sure you are launching the `/Applications/FreeRAG.app` copy, not one from the DMG or Downloads.
 3. Toggle the permission off and on in System Settings.
 4. Launch FreeRAG again.
+5. If Screen Recording or Accessibility still looks stale, reboot once before resetting permissions.
 
-If a beta build was previously ad-hoc signed, macOS may have stale TCC permission records. Resetting permissions can help, but it will require granting them again:
+If a beta build was previously ad-hoc signed, or if you moved between copies of the app, macOS may have stale TCC permission records. Resetting permissions can help, but it will require granting them again:
 
 ```bash
 tccutil reset ScreenCapture com.acegent.freerag

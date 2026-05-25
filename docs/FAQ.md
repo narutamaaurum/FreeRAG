@@ -48,11 +48,13 @@ The current beta is open source but not Apple Developer ID signed or notarized. 
 
 The app currently uses a self-signed local stable signing identity for local beta builds. That is better than ad-hoc signing for local permission stability, but it is not the same as Apple Developer ID signing.
 
+If Gatekeeper blocks the app, move `FreeRAG.app` into `/Applications`, open **System Settings → Privacy & Security**, scroll to the FreeRAG warning, choose **Open Anyway**, and then relaunch the `/Applications` copy.
+
 ## Why do permissions sometimes look enabled but not work?
 
 macOS TCC permissions are tied to app identity, signing, and location. If you run different copies of the app, move it around, or switch from an ad-hoc build to a signed build, macOS may show confusing stale permission state.
 
-Use `/Applications/FreeRAG.app` as the stable location. If needed, reset:
+Use `/Applications/FreeRAG.app` as the stable location. If Screen Recording or Accessibility still does not become active after granting the permission, quit and relaunch the app once so macOS can rebind the permission to the running process. If needed, reboot once and then reset:
 
 ```bash
 tccutil reset ScreenCapture com.acegent.freerag
